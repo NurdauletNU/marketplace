@@ -1,11 +1,11 @@
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 from typing import AsyncGenerator
 from sqlmodel import SQLModel
-from src.config import settings
+from src.config import Config
 
 
 
-async_engine = create_async_engine(settings.DATABASE_URL, echo=True)
+async_engine = create_async_engine(Config.DATABASE_URL, echo=True)
 
 
 async def init_db():
